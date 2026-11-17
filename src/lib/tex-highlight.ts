@@ -435,7 +435,9 @@ function oneAtom(tokens: Token[], first: number, last: number): boolean {
   if (first === last) return tokens[first].kind === 'atom';
   if (tokens[first].kind !== 'open') return false;
   const depth = tokens[first].depth;
-  for (let k = first + 1; k < last; k += 1) {
+  // The group's own closing brace sits inside it; a token back at the
+  // group's depth, the last one included, is a second atom
+  for (let k = first + 1; k <= last; k += 1) {
     if (tokens[k].depth === depth) return false;
   }
   return true;

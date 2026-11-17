@@ -964,6 +964,19 @@ describe('wrapTexRanges', () => {
     );
   });
 
+  // A wrap after a script is all of that script's argument, and one before a
+  // script is all of its base: one group and more besides would take the
+  // rest into the script, or the script onto the rest
+  it.each([
+    ['a superscript group and the atom after it', 'a^{x}b', 2, 6],
+    ['a subscript group and a space after it', String.raw`a_{x}\,b`, 2, 7],
+    ['a group and the base of a script after it', '{x}b^2', 0, 4],
+  ])('shows %s on the whole formula', (_name, tex, start, end) => {
+    const result = wrapTexRanges(tex, [{ start, end }]);
+    expect(result.status).toEqual(['whole']);
+    expect(result.tex).toBe(tex);
+  });
+
   it('shows a style switch cut off from its group’s end by an operator set apart on the whole formula', () => {
     const tex = '{\\scriptstyle a +} c';
     expect(wrapTexRanges(tex, [{ start: 1, end: 17 }])).toEqual({
