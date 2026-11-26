@@ -24,13 +24,6 @@ If you don't use Sync, skip this step.
 
 Go to **Settings → Sync** → enable **Sync all other types**. Repeat this on each device.
 
-> [!warning]
-> Sync will overwrite the plugin's database if you use the plugin on a second device before enabling **Sync all other types**.
->
-> You can easily recover the database if this happens: open the Files pane → find `incremental-reading/ir-user-data` and right-click (on mobile, tap and hold until it lights up) → select **Open version history** → select the newest version from your first device → select **Restore**.
->
-> If you don't see the user data file, you may need to enable **Settings → Files and Links → Show all file types**.
-
 ## Use the plugin
 
 1. In the vault, open a note, a PDF, or a webpage in the web viewer that you want to learn from.
